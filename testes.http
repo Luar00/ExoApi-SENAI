@@ -1,0 +1,49 @@
+@base = http://localhost:5038
+# Listar projetos
+GET {{base}}/api/projetos
+
+###
+# Buscar projeto existente
+GET {{base}}/api/projetos/1
+
+###
+# Buscar projeto inexistente
+GET {{base}}/api/projetos/999999
+
+###
+# Cadastrar projeto temporário
+# Após criar, use o ID retornado nas próximas requisições.
+POST {{base}}/api/projetos
+Content-Type: application/json
+
+{
+  "nomeDoProjeto": "Projeto de teste",
+  "area": "Tecnologia",
+  "status": true
+}
+
+###
+# Alterar somente o registro de teste criado (substitua o ID).
+PUT {{base}}/api/projetos/4
+Content-Type: application/json
+
+{
+  "nomeDoProjeto": "Projeto de teste atualizado",
+  "area": "Tecnologia",
+  "status": false
+}
+
+###
+# Excluir somente o registro de teste criado (substitua o ID).
+DELETE {{base}}/api/projetos/4
+
+###
+# Validar campos obrigatórios
+POST {{base}}/api/projetos
+Content-Type: application/json
+
+{
+  "nomeDoProjeto": "",
+  "area": "",
+  "status": true
+}
